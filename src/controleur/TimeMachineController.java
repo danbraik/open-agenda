@@ -38,8 +38,7 @@ public class TimeMachineController  {
 	 */
 	public TimeMachineController() {
 		mCal = new GregorianCalendar();
-		setView(mCal.get(Calendar.YEAR), 
-				mCal.get(Calendar.WEEK_OF_YEAR));
+		setView(mCal.getWeekYear(), mCal.get(Calendar.WEEK_OF_YEAR));
 	}
 	
 	/**
@@ -108,9 +107,7 @@ public class TimeMachineController  {
 	private void upDates() {
 		mCal.clear();
 		
-		mCal.set(Calendar.YEAR, mYear);
-		mCal.set(Calendar.WEEK_OF_YEAR, mWeek);
-		mCal.set(Calendar.DAY_OF_WEEK, Calendar.MONDAY);
+		mCal.setWeekDate(mYear, mWeek, Calendar.MONDAY);
 		
 		mFirstDate = mCal.getTime();
 		

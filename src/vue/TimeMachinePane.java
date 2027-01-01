@@ -67,12 +67,11 @@ public class TimeMachinePane extends JPanel implements ChangeListener {
 		if (event.getSource() == mSpYear ||
 				event.getSource() == mSpWeek) {
 			
-			mController.setView((int)mSpYear.getValue(), (int)mSpWeek.getValue());
-			
 			if (event.getSource() == mSpYear) 
 				// si l'année a changée, met à jour les valeurs possibles des semaines
 				mSpWeek.setModel(getWeekSpinnerModel((int)mSpWeek.getValue()));
 			
+			mController.setView((int)mSpYear.getValue(), (int)mSpWeek.getValue());
 			mLblMonth.setText(getLabelMonth());
 		}
 	}
@@ -85,7 +84,7 @@ public class TimeMachinePane extends JPanel implements ChangeListener {
 		
 		mSpYear = new JSpinner();
 		mSpYear.setPreferredSize(new Dimension(70,20));
-		mSpYear.setValue(cal.get(Calendar.YEAR));
+		mSpYear.setValue(cal.getWeekYear());
 		mSpYear.addChangeListener(this);
 		
 		mSpWeek = new JSpinner();
@@ -133,10 +132,9 @@ public class TimeMachinePane extends JPanel implements ChangeListener {
 	 */
 	private SpinnerNumberModel getWeekSpinnerModel(int week) {
 		Calendar cal = mController.getCal();
-		cal.set(cal.get(Calendar.YEAR), Calendar.DECEMBER, 28);
-		
+		cal.setWeekDate((int)mSpYear.getValue(), 1, Calendar.MONDAY);
 		int min = cal.getMinimum(Calendar.WEEK_OF_YEAR);
-		int max = cal.get(Calendar.WEEK_OF_YEAR);
+		int max = cal.getWeeksInWeekYear();
 		
 		week = (week < min) ? min : week;
 		week = (week > max) ? max : week;
